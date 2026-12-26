@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevGear Mini E-Commerce Store with dynamic catalog, LocalStorage cart, and demo checkout modal — by Karthik Sadhasivam.">
+  <title>DevGear Shop — Project 05 | karthik_intro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand">karthik_intro</span>
+      </div>
+      <div class="header-right">
+        <span class="header-badge">Project 05 · DevGear Shop</span>
+        <a href="#cart-section" class="cart-pill" id="header-cart-pill">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container shop-layout">
+    <!-- Left: Dynamic Product Catalogue -->
+    <section class="catalogue-section" aria-labelledby="shop-title">
+      <div class="shop-head">
+        <div>
+          <p class="eyebrow">Developer Desk Essentials</p>
+          <h1 id="shop-title">DevGear Mini Store</h1>
+        </div>
+        <!-- Tiny Shop Buddy Mascot -->
+        <div class="shop-buddy mood-idle" id="shop-buddy" aria-live="polite">
+          <svg class="buddy-svg" viewBox="0 0 80 86" width="50" height="54" role="img" aria-label="Shopping assistant character">
+            <g class="buddy-float">
+              <path class="buddy-crown" d="M27 14 L32 5 L40 11 L48 5 L53 14 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="40" y1="18" x2="40" y2="9" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+              <circle class="buddy-orb" cx="40" cy="7.5" r="4" fill="#10b981"/>
+              <rect x="14" y="18" width="52" height="50" rx="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+              <rect x="21" y="27" width="38" height="25" rx="10" fill="#0f172a"/>
+              <g class="face face-idle">
+                <circle cx="32" cy="38" r="3.2" fill="#34d399"/>
+                <circle cx="48" cy="38" r="3.2" fill="#34d399"/>
+                <path d="M35 45 Q40 48.5 45 45" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g class="face face-happy">
+                <path d="M28 39 Q32 33 36 39" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M44 39 Q48 33 52 39" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M34 44 Q40 50.5 46 44 Z" fill="#34d399"/>
+              </g>
+              <rect x="26" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+              <rect x="44" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+            </g>
+          </svg>
+          <p class="buddy-note" id="buddy-note">Free delivery on orders ₹500 and above!</p>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-bar" role="group" aria-label="Filter products by category">
+        <button type="button" class="cat-btn is-active" data-category="all" aria-pressed="true">All (10)</button>
+        <button type="button" class="cat-btn" data-category="Desk">Desk</button>
+        <button type="button" class="cat-btn" data-category="Stationery">Stationery</button>
+        <button type="button" class="cat-btn" data-category="Accessories">Accessories</button>
+      </div>
+
+      <!-- Rendered from JS products array -->
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Right: Interactive Shopping Cart -->
+    <aside id="cart-section" class="cart-panel" aria-labelledby="cart-title">
+      <div class="cart-head">
+        <h2 id="cart-title">Your Cart</h2>
+        <span id="cart-count" class="count-badge">0 items</span>
+      </div>
+
+      <div class="delivery-banner" id="delivery-banner" aria-live="polite">
+        Add ₹500 more to unlock FREE delivery!
+      </div>
+
+      <div class="table-wrap" id="cart-table-wrap" hidden>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th class="sr-only">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-cart" class="empty-cart">
+        Your cart is empty. Add any item from the catalogue to start building your order!
+      </p>
+
+      <dl class="totals-list">
+        <div class="total-row">
+          <dt>Subtotal</dt>
+          <dd id="subtotal">₹0.00</dd>
+        </div>
+        <div class="total-row">
+          <dt>Delivery</dt>
+          <dd id="delivery">₹0.00</dd>
+        </div>
+        <div class="total-row grand-row">
+          <dt>Grand Total</dt>
+          <dd id="total">₹0.00</dd>
+        </div>
+      </dl>
+
+      <div class="cart-actions">
+        <button type="button" id="checkout-btn" class="btn btn-primary" disabled>
+          Preview Checkout
+        </button>
+        <button type="button" id="clear-cart-btn" class="btn-ghost" disabled>
+          Clear Cart
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Native HTML <dialog> Demo Checkout Preview -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <p class="demo-banner">DEMO CHECKOUT PREVIEW — No real payment or card details are collected.</p>
+      <h2 id="dialog-title">Order Summary</h2>
+      <ul id="dialog-items" class="dialog-items"></ul>
+      <div class="dialog-totals" id="dialog-totals"></div>
+      <div class="dialog-actions">
+        <button type="button" id="confirm-demo-btn" class="btn btn-primary">Place Demo Order</button>
+        <button type="button" id="close-dialog-btn" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Karthik Sadhasivam · Practice Mini E-Commerce App (Demo only — no real payments).</p>
+    </div>
+  </footer>
+</body>
+</html>
